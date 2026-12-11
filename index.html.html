@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İris’in Kalemi</title>
+<meta name="claude:search" content="İris’in Kalemi, kişisel edebiyat sitesi. Şiir, öykü, deneme, inceleme ve düşünce yazıları türe göre süzülür, tıklanınca okuma ekranında açılır. Karanlık, melankolik, imleci izleyen ışık efektli; gündüz temasına geçilebilir. Edebiyat blogu, dijital dergi.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪻</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15121f; --bg2:#1e1a2e; --ink:#e3dbe8; --dim:#9087a0; --line:#2f2942; --accent:#b99bdc; --rose:#e8a8c4; --glow:rgba(185,155,220,.24);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif; --sans:'Karla',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#ece5ef;--bg2:#e0d6e6;--ink:#2a2233;--dim:#75697f;--line:#cfc3d6;--accent:#6a4a8c;--rose:#b5547f;--glow:rgba(106,74,140,.2)}}
+:root[data-theme="light"]{--bg:#ece5ef;--bg2:#e0d6e6;--ink:#2a2233;--dim:#75697f;--line:#cfc3d6;--accent:#6a4a8c;--rose:#b5547f;--glow:rgba(106,74,140,.2)}
+:root[data-theme="dark"]{--bg:#15121f;--bg2:#1e1a2e;--ink:#e3dbe8;--dim:#9087a0;--line:#2f2942;--accent:#b99bdc;--rose:#e8a8c4;--glow:rgba(185,155,220,.24)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 70% 50% at 8% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),radial-gradient(ellipse 60% 45% at 100% 55%,color-mix(in srgb,var(--rose) 14%,transparent),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.6}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,64px);font-family:var(--sans);font-size:15px;color:var(--dim)}
+.top b{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.top button{border:1px solid var(--line);padding:6px 14px;border-radius:99px;color:var(--dim)}
+.top button:hover{color:var(--ink);border-color:var(--dim)}
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;padding:0 clamp(18px,5vw,64px);overflow:hidden;--x:50%;--y:40%}
+.hero h1{margin:0;font-weight:400;font-size:clamp(44px,10vw,132px);line-height:.98;letter-spacing:-.02em;max-width:12ch;position:relative}
+.hero h1 span{display:block;color:color-mix(in srgb,var(--ink) 16%,transparent)}
+.hero h1 .lit{position:absolute;inset:0;color:transparent;background:linear-gradient(100deg,var(--ink) 10%,var(--accent) 50%,var(--rose) 95%);-webkit-background-clip:text;background-clip:text;font-style:italic;
+  -webkit-mask-image:radial-gradient(circle 190px at var(--x) var(--y),#000 0,transparent 100%);mask-image:radial-gradient(circle 190px at var(--x) var(--y),#000 0,transparent 100%)}
+.hero p{position:absolute;left:clamp(18px,5vw,64px);bottom:36px;margin:0;font-family:var(--sans);font-size:15px;color:var(--dim);max-width:34ch}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 320px at var(--x) var(--y),var(--glow),transparent 70%);pointer-events:none}
+.quote{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:70px clamp(18px,5vw,64px);max-width:1100px}
+.quote blockquote{margin:0;font-size:clamp(28px,4.6vw,54px);line-height:1.15;font-style:italic;font-weight:500;background:linear-gradient(100deg,var(--ink),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.quote cite{display:block;margin-top:18px;font:14px var(--sans);color:var(--dim)}
+.vinyl{width:clamp(110px,20vw,210px);aspect-ratio:1;border-radius:50%;animation:rev 16s linear infinite;box-shadow:0 0 60px var(--glow);background:radial-gradient(circle,var(--rose) 0 9%,#0c0914 10% 13%,transparent 14%),repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.06) 3px 4px),conic-gradient(#1a1326,#3b2a55,#1a1326,#52305a,#1a1326)}
+@keyframes rev{to{transform:rotate(-360deg)}}
+@media(max-width:620px){.quote{grid-template-columns:1fr}.vinyl{order:-1}}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;gap:6px;flex-wrap:wrap;padding:14px clamp(18px,5vw,64px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:15px}
+.bar button{padding:6px 14px;border-radius:99px;color:var(--dim);border:1px solid transparent}
+.bar button:hover{color:var(--ink)}
+.bar button[aria-pressed="true"]{color:var(--bg);background:var(--ink)}
+.list{padding:0 clamp(18px,5vw,64px) 80px;max-width:1100px}
+.item{display:grid;grid-template-columns:130px 1fr;gap:8px 32px;width:100%;text-align:left;padding:30px 0;border-bottom:1px solid var(--line)}
+.item small{font-family:var(--sans);font-size:14px;color:var(--accent);padding-top:10px}
+.item h2{margin:0;font-weight:500;font-size:clamp(28px,4vw,42px);line-height:1.1;transition:letter-spacing .35s,color .3s}
+.item p{margin:6px 0 0;color:var(--dim);font-size:19px;font-style:italic}
+.item:hover h2{letter-spacing:.012em;color:var(--accent)}
+.empty{padding:50px 0;color:var(--dim);font-style:italic}
+@media(max-width:620px){.item{grid-template-columns:1fr}.item small{padding:0}}
+footer{padding:40px clamp(18px,5vw,64px) 60px;color:var(--dim);font-family:var(--sans);font-size:14px;border-top:1px solid var(--line)}
+.reader{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none;padding-top:env(safe-area-inset-top,0px)}
+.reader.open{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.prog{position:fixed;left:0;top:0;height:2px;width:0;background:var(--accent);z-index:30}
+.rbar{position:sticky;top:0;display:flex;justify-content:space-between;padding:16px clamp(18px,5vw,64px);font-family:var(--sans);font-size:15px;background:linear-gradient(var(--bg) 70%,transparent)}
+.rbar button{color:var(--dim);padding:4px 10px}.rbar button:hover{color:var(--ink)}
+article{max-width:34em;margin:6vh auto 20vh;padding:0 22px}
+article small{font-family:var(--sans);font-size:14px;color:var(--accent)}
+article h1{font-weight:500;font-size:clamp(38px,7vw,68px);line-height:1.02;margin:10px 0 44px}
+article .body{font-size:var(--fs,22px);line-height:1.75}
+article .body p{margin:0 0 1.2em}
+article.poem .body p{white-space:pre-line;font-style:italic}
+.top span{display:flex;gap:8px;align-items:center}
+.cover{width:100%;max-height:50vh;object-fit:cover;border-radius:6px;margin:0 0 36px}
+.adm{display:flex;gap:8px;font:14px var(--sans);padding:0 0 16px}.adm button{color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:3px 12px}.adm button:hover{color:var(--ink)}
+.rbar .pub{color:var(--bg);background:var(--accent);border-radius:99px;padding:6px 20px}
+.edwrap{max-width:720px;margin:4vh auto 20vh;padding:0 22px;display:grid;gap:14px;font-family:var(--sans);font-size:16px}
+.edwrap input,.edwrap select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:8px;font:inherit;min-width:0}
+.edwrap button{border:1px solid var(--line);border-radius:8px;padding:9px 14px;color:var(--dim);background:var(--bg2)}.edwrap button:hover{color:var(--ink)}
+.edwrap .row,.edwrap .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.edwrap .row>*{flex:1 1 140px}
+.edwrap .tools{position:sticky;top:48px;z-index:3;background:var(--bg);padding:8px 0}.edwrap label{color:var(--dim);display:flex;gap:8px;align-items:center}.edwrap input[type=color]{padding:2px;width:44px;height:36px}
+#ebody{min-height:340px;border:1px solid var(--line);border-radius:8px;padding:18px;font:22px/1.7 var(--serif);background:var(--bg2);color:var(--ink)}
+#est{margin:0;color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="top"><b>İris’in Kalemi</b><span><button id="adm" hidden>+ Yeni yazı</button><button id="theme" aria-label="Temayı değiştir">gündüz / gece</button></span></header>
+
+<section class="hero" id="hero">
+  <h1><span>Işık yok,</span><span>yine de</span><span>yazıyorum.</span>
+    <span class="lit" aria-hidden="true">Işık yok,<br>yine de<br>yazıyorum.</span></h1>
+  <p>Şiir, öykü, deneme ve eksik kalmış düşünceler. İmleci gezdir.</p>
+</section>
+
+<section class="quote"><div><blockquote>“Bugün kalbimi eski bir plak gibi öyle çok tersine çevirdim ki”</blockquote><cite>İris</cite></div><div class="vinyl" aria-hidden="true"></div></section>
+
+<nav class="bar" id="bar" aria-label="Türler"></nav>
+<main class="list" id="list"></main>
+<footer>© İris’in Kalemi. Bütün yazılar yazarına aittir.</footer>
+
+<script type="application/json" id="data">null</script>
+<div class="reader" id="ed" role="dialog" aria-modal="true" aria-label="Yazı editörü"><div class="rbar"><button id="edx">‹ Vazgeç</button><button id="edsave" class="pub">Yayınla</button></div><div class="edwrap"><input id="etitle" placeholder="Başlık" aria-label="Başlık"><div class="row"><select id="ecat" aria-label="Kategori"></select><input id="enew" placeholder="Yeni kategori (isteğe bağlı)"><input id="edate" placeholder="Tarih"></div><input id="esum" placeholder="Kısa özet"><div class="row"><button type="button" id="ecover">Kapak görseli ekle</button><button type="button" id="eimgrm" hidden>Görseli kaldır</button></div><img id="eprev" class="cover" hidden alt=""><div class="tools"><select id="tsize" aria-label="Punto"><option value="">Punto</option><option>16</option><option>18</option><option>22</option><option>28</option><option>36</option><option>48</option></select><select id="tw" aria-label="Kalınlık"><option value="">Kalınlık</option><option value="300">İnce</option><option value="400">Normal</option><option value="700">Kalın</option></select><button type="button" id="tit"><i>İtalik</i></button><label>Renk <input type="color" id="tcol" value="#b99bdc"></label><button type="button" id="tclr">Biçimi temizle</button></div><div id="ebody" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Yazı"></div><p id="est"></p></div></div>
+<input type="file" id="efile" accept="image/*" hidden>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Okuma ekranı">
+  <div class="rbar"><button id="close">‹ Geri dön</button><span><button id="smaller" aria-label="Yazıyı küçült">A−</button><button id="bigger" aria-label="Yazıyı büyüt">A+</button></span></div>
+  <article id="art"></article>
+</div>
+
+<script>
+/* YAZILARINI BURAYA EKLE: her yazı için bir nesne. Paragrafları boş satırla ayır (\n\n). */
+var POSTS=[
+{t:"Şiir",title:"Son Tren Gittikten Sonra",date:"3 Kasım",sum:"Peronda kalan tek şey, bekleyişin kendisi.",
+ body:"Peron boşaldı, lamba titrer.\nBir bavul unutulmuş gibi\nkalıyorum kendi içimde.\n\nKimse sormadı nereye,\nben de söylemedim.\nSessizlik en iyi bilet."},
+{t:"Öykü",title:"Pencere Önündeki Adam",date:"28 Ekim",sum:"Kırk yıl aynı sokağa bakan birinin kısa hikâyesi.",
+ body:"Her sabah aynı saatte perdeyi aralardı. Sokak onu tanımazdı ama o sokağı ezbere bilirdi: çöpçünün kaç adımda döndüğünü, çocukların hangi gün sustuğunu.\n\nBir sabah perde kapalı kaldı. Sokak bir süre bekledi, sonra hiçbir şey olmamış gibi devam etti.\n\nİşte en çok bu koydu apartmandakilere: Kimse eksilmeyi fark etmiyordu, yalnızca perde."},
+{t:"Deneme",title:"Karamsarlık Bir Tür Dürüstlük müdür?",date:"19 Ekim",sum:"Umutsuzluk ile açık görüşlülük arasındaki ince çizgi üzerine.",
+ body:"Karamsar olana çoğu zaman \"dünyayı yanlış görüyor\" deriz. Oysa bazen yalnızca fazla uzun bakmıştır.\n\nBu yazıda şunu soruyorum: Acıyı adlandırmak, onu çoğaltmak mıdır, yoksa ona bir kenar çizmek mi?\n\nBelki iyimserlik bir kanaat, karamsarlık ise bir dikkat biçimidir."},
+{t:"İnceleme",title:"Yusuf Atılgan'ın Aylak Adam'ında Kent ve Boşluk",date:"7 Ekim",sum:"Bir kentin sokaklarında anlamı arayan bilincin okuması.",
+ body:"Aylak Adam, kentin kalabalığı içinde bir yalnızlık kuramı kurar. C.'nin gezintisi yön bulmaz, çünkü aradığı şey haritada yoktur.\n\nBu incelemede üç şeye bakacağım: Gezinti ile anlam arasındaki gerilim, anlatıcının mesafesi ve romanın bitmeyen sonu.\n\n(Buraya kendi incelemenin devamını yazabilirsin.)"},
+{t:"Düşünce",title:"Kısa Notlar: Gece Üçte",date:"30 Eylül",sum:"Tamamlanmamış, ama silinmeye kıyılmayan cümleler.",
+ body:"Hatırlamak, bir ışığı uzaktan yakmaya benziyor; yanar ama ısıtmaz.\n\nBazı kitaplar bitmez. Biz onlardan çıkarız.\n\nİnsan en çok söylemediği şeylerin yükünü taşır."},
+{t:"Şiir",title:"Kış, Kısa",date:"12 Eylül",sum:"Dört dize ve bir soğuk.",
+ body:"Kar yağmadı bu yıl.\nYine de üşüdüm.\nDemek ki soğuk\nbazen içeriden gelir."}
+];
+var BASE=["Şiir","Öykü","Deneme","İnceleme","Düşünce"],cur="Tümü",admin=false;
+function getCats(){var a=["Tümü"].concat(BASE);POSTS.forEach(function(p){if(a.indexOf(p.t)<0)a.push(p.t)});return a}
+var $=function(i){return document.getElementById(i)};
+function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function bar(){$("bar").innerHTML=getCats().map(function(c){return '<button aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'</button>'}).join("")}
+function list(){
+  var r=POSTS.map(function(p,i){return{p:p,i:i}}).filter(function(o){return cur==="Tümü"||o.p.t===cur});
+  $("list").innerHTML=r.length?r.map(function(o){return '<button class="item" data-i="'+o.i+'"><small>'+o.p.t+', '+o.p.date+'</small><div><h2>'+esc(o.p.title)+'</h2><p>'+esc(o.p.sum)+'</p></div></button>'+(admin?'<div class="adm"><button data-e="'+o.i+'">Düzenle</button><button data-d="'+o.i+'">Sil</button></div>':'')}).join(""):'<div class="empty">Bu türde henüz yazı yok.</div>';
+}
+$("bar").onclick=function(e){var c=e.target.getAttribute("data-c");if(c){cur=c;bar();list()}};
+var last=null;
+$("list").onclick=function(e){var ed=e.target.closest("[data-e]"),d=e.target.closest("[data-d]");
+  if(ed){edit(+ed.getAttribute("data-e"));return}
+  if(d){if(d.getAttribute("data-a")){POSTS.splice(+d.getAttribute("data-d"),1);pub()}else{d.setAttribute("data-a","1");d.textContent="Emin misin?"}return}
+  var b=e.target.closest(".item");if(!b)return;last=b;open(+b.getAttribute("data-i"))};
+function open(i){
+  var p=POSTS[i];
+  $("art").className=p.t==="Şiir"?"poem":"";
+  $("art").innerHTML=(p.img?'<img class="cover" src="'+esc(p.img)+'" alt="">':'')+'<small>'+esc(p.t)+', '+esc(p.date)+'</small><h1>'+esc(p.title)+'</h1><div class="body">'+san(p.html||toHtml(p))+'</div>';
+  $("reader").classList.add("open");$("reader").scrollTop=0;document.body.style.overflow="hidden";$("close").focus();
+}
+function shut(){$("reader").classList.remove("open");document.body.style.overflow="";$("prog").style.width="0";if(last)last.focus()}
+$("close").onclick=shut;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")shut()});
+$("reader").onscroll=function(){var r=$("reader");$("prog").style.width=(r.scrollTop/Math.max(1,r.scrollHeight-r.clientHeight)*100)+"%"};
+var fs=22;
+$("bigger").onclick=function(){fs=Math.min(30,fs+2);$("art").style.setProperty("--fs",fs+"px")};
+$("smaller").onclick=function(){fs=Math.max(16,fs-2);$("art").style.setProperty("--fs",fs+"px")};
+$("hero").addEventListener("pointermove",function(e){var r=this.getBoundingClientRect();this.style.setProperty("--x",(e.clientX-r.left)+"px");this.style.setProperty("--y",(e.clientY-r.top)+"px")});
+$("theme").onclick=function(){var d=document.documentElement,dark=getComputedStyle(d).getPropertyValue("--bg").trim()==="#15121f";d.setAttribute("data-theme",dark?"light":"dark")};
+(function(){try{var j=JSON.parse($('data').textContent);if(j&&j.posts)POSTS=j.posts}catch(e){}})();
+var SRC='<!DOCTYPE html>'+document.documentElement.outerHTML,editIdx=-1,cover='',saved=null;
+var OK={P:1,DIV:1,BR:1,SPAN:1,B:1,STRONG:1,I:1,EM:1,U:1};
+function san(h){var t=document.createElement('template');t.innerHTML=h;(function w(n){Array.from(n.childNodes).forEach(function(c){if(c.nodeType===3)return;if(c.nodeType!==1||!OK[c.tagName]){c.remove();return}Array.from(c.attributes).forEach(function(a){if(a.name!=='style')c.removeAttribute(a.name)});if(c.hasAttribute('style'))c.setAttribute('style',c.getAttribute('style').split(';').filter(function(x){return /^\s*(font-size|font-weight|font-style)\s*:[^()]*$/i.test(x)||/^\s*color\s*:\s*(#[0-9a-f]{3,8}|rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)|[a-z]+)\s*$/i.test(x)}).join(';'));w(c)})})(t.content);return t.innerHTML}
+function toHtml(p){var st=p.t==='Şiir'?' style="font-style:italic"':'';return p.body.split('\n\n').map(function(s){return '<p'+st+'>'+esc(s).replace(/\n/g,'<br>')+'</p>'}).join('')}
+function serialize(){var json=JSON.stringify({posts:POSTS}).replace(/</g,String.fromCharCode(92)+'u003c');return SRC.replace(/(<script type=.application.json. id=.data.>)[\s\S]*?(<\/script>)/,function(m,a,b){return a+json+b})}
+function pub(){var s=$('est');s.textContent='Yayınlanıyor…';$('adm').textContent='Yayınlanıyor…';if(!window.claude)return;claude.use('artifact').then(function(a){if(!a)throw 0;return a.publish(serialize())}).catch(function(){s.textContent='Yayınlanamadı. Yalnızca site sahibi yayınlayabilir.';$('adm').textContent='+ Yeni yazı'})}
+function prev(){$('eprev').hidden=!cover;if(cover)$('eprev').src=cover;$('eimgrm').hidden=!cover}
+function edit(i){editIdx=i;var p=i>=0?POSTS[i]:{t:BASE[0],title:'',date:new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long'}),sum:'',html:'<p><br></p>',img:''};
+  $('ecat').innerHTML=getCats().slice(1).map(function(c){return '<option'+(c===p.t?' selected':'')+'>'+esc(c)+'</option>'}).join('');
+  $('etitle').value=p.title;$('edate').value=p.date;$('esum').value=p.sum;$('enew').value='';cover=p.img||'';prev();$('ebody').innerHTML=san(p.html||toHtml(p));$('est').textContent='';
+  $('ed').classList.add('open');$('ed').scrollTop=0;document.body.style.overflow='hidden'}
+function closeEd(){$('ed').classList.remove('open');document.body.style.overflow=''}
+$('adm').onclick=function(){edit(-1)};$('edx').onclick=closeEd;
+$('ecover').onclick=function(){$('efile').click()};
+$('eimgrm').onclick=function(){cover='';prev()};
+$('efile').onchange=function(){var f=this.files[0];if(!f||!window.claude)return;$('est').textContent='Görsel yükleniyor…';claude.use('assets').then(function(a){if(!a)throw 0;return a.upload(f)}).then(function(r){cover=r.url;prev();$('est').textContent=''}).catch(function(){$('est').textContent='Görsel yüklenemedi.'})};
+document.addEventListener('selectionchange',function(){var s=getSelection();if(s.rangeCount){var r=s.getRangeAt(0);if($('ebody').contains(r.commonAncestorContainer))saved=r.cloneRange()}});
+function wrap(css){if(!saved||saved.collapsed){$('est').textContent='Önce biçimlendireceğin metni seç.';return}var s=document.createElement('span');Object.assign(s.style,css);s.appendChild(saved.extractContents());saved.insertNode(s);saved=null;$('est').textContent=''}
+$('tsize').onchange=function(){if(this.value)wrap({fontSize:this.value+'px'});this.value=''};
+$('tw').onchange=function(){if(this.value)wrap({fontWeight:this.value});this.value=''};
+$('tcol').onchange=function(){wrap({color:this.value})};
+$('tit').onmousedown=$('tclr').onmousedown=function(e){e.preventDefault()};
+$('tit').onclick=function(){wrap({fontStyle:'italic'})};
+$('tclr').onclick=function(){if(!saved||saved.collapsed)return;var t=saved.toString();saved.deleteContents();saved.insertNode(document.createTextNode(t));saved=null};
+$('edsave').onclick=function(){var t=$('etitle').value.trim();if(!t){$('est').textContent='Başlık gerekli.';return}var p={t:$('enew').value.trim()||$('ecat').value,title:t,date:$('edate').value.trim(),sum:$('esum').value.trim(),html:san($('ebody').innerHTML),img:cover};if(editIdx>=0)POSTS[editIdx]=p;else POSTS.unshift(p);pub()};
+if(window.claude)claude.use('user').then(function(u){return u&&u.isOwner()}).then(function(o){if(o){admin=true;$('adm').hidden=false;list()}}).catch(function(){});
+bar();list();
+</script>
+</body>
+</html>
